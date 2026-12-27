@@ -9,7 +9,8 @@ function validateContact(isPatch = false) {
         error: {
           status: 400,
           message: 'Validation failed',
-          details: errors
+          details: errors,
+          requestId: req.id
         }
       });
     }

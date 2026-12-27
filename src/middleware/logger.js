@@ -6,7 +6,7 @@ function logger(req, res, next) {
     const timestamp = new Date().toISOString();
     const shortId = String(req.id).slice(0, 8);
     console.log(
-      `[${timestamp}] ${shortId} ${req.method} ${req.path} ${res.statusCode} - ${elapsedMs.toFixed(1)}ms`
+      `[${timestamp}] ${shortId} ${req.method} ${req.originalUrl} ${res.statusCode} - ${elapsedMs.toFixed(1)}ms`
     );
   });
 
