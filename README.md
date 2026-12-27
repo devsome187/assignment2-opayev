@@ -2,7 +2,7 @@
 
 **Author:** Abylay Opayev
 **Group:** SE-2534
-**Student ID (last digits):** ____
+**Student ID (last digits):** 8
 **Variant:** contacts
 
 REST API for managing contacts, built with Node.js and Express 5 (CommonJS, async/await).
