@@ -1,0 +1,47 @@
+[
+  {
+    "id": "a1b2c3d4-0001-4000-8000-000000000001",
+    "name": "Aruzhan Opayeva",
+    "email": "aruzhan@example.com",
+    "phone": "+77011112233",
+    "group": "family",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0002-4000-8000-000000000002",
+    "name": "Dana Serikova",
+    "email": "dana@example.com",
+    "phone": "+77022223344",
+    "group": "friends",
+    "createdAt": "2026-01-12T10:30:00.000Z",
+    "updatedAt": "2026-01-12T10:30:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0003-4000-8000-000000000003",
+    "name": "Erlan Mukhanov",
+    "email": "erlan@example.com",
+    "phone": "+77033334455",
+    "group": "work",
+    "createdAt": "2026-02-01T14:15:00.000Z",
+    "updatedAt": "2026-02-01T14:15:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0004-4000-8000-000000000004",
+    "name": "Gulnara Kazakh",
+    "email": "gulnara@example.com",
+    "phone": "+77044445566",
+    "group": "family",
+    "createdAt": "2026-02-15T08:45:00.000Z",
+    "updatedAt": "2026-02-15T08:45:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0005-4000-8000-000000000005",
+    "name": "Bekzhan Abdulla",
+    "email": "bekzhan@example.com",
+    "phone": "+77055556677",
+    "group": "work",
+    "createdAt": "2026-03-03T16:20:00.000Z",
+    "updatedAt": "2026-03-03T16:20:00.000Z"
+  }
+]
