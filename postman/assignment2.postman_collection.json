@@ -1,0 +1,303 @@
+{
+  "info": {
+    "name": "Assignment 2 - Contacts API",
+    "description": "Contacts API collection (SE-2534, variant: contacts). Base URL variable: baseUrl (default http://localhost:3000)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "contactId",
+      "value": "a1b2c3d4-0001-4000-8000-000000000001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get API info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Get all contacts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        }
+      }
+    },
+    {
+      "name": "Get contacts by group",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts?group=family",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"],
+          "query": [
+            {
+              "key": "group",
+              "value": "family"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Location header set', () => pm.response.to.have.header('Location'));",
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set('contactId', body.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"+77001234567\",\n  \"group\": \"friends\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        }
+      }
+    },
+    {
+      "name": "Get contact by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{contactId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{contactId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update contact (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated User\",\n  \"email\": \"updated@example.com\",\n  \"phone\": \"+77099998877\",\n  \"group\": \"work\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{contactId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{contactId}}"]
+        }
+      }
+    },
+    {
+      "name": "Partial update contact (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"group\": \"friends\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{contactId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{contactId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete contact",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{contactId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{contactId}}"]
+        }
+      }
+    },
+    {
+      "name": "Error: invalid JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400 for invalid JSON', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Broken\", "
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        }
+      }
+    },
+    {
+      "name": "Error: validation 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400 for validation failure', () => pm.response.to.have.status(400));",
+              "pm.test('Error message present', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.error.message).to.eql('Validation failed');",
+              "  pm.expect(body.error.details).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"not-an-email\",\n  \"group\": \"enemy\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        }
+      }
+    },
+    {
+      "name": "Error: record not found 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 for unknown contact', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/does-not-exist",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "does-not-exist"]
+        }
+      }
+    },
+    {
+      "name": "Error: method not allowed 405",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 405', () => pm.response.to.have.status(405));",
+              "pm.test('Allow header present', () => pm.response.to.have.header('Allow'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        }
+      }
+    },
+    {
+      "name": "Error: unknown path 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 for unknown path', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/unknown",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "unknown"]
+        }
+      }
+    }
+  ]
+}
